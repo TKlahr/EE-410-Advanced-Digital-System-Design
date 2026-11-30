@@ -25,7 +25,7 @@ module xadc_capture (
     // Generate a 10 kHz read request from the 25 MHz clock
     reg [11:0] cnt;
 
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             cnt <= 12'd0;
             den_in <= 1'b0;
@@ -43,7 +43,7 @@ module xadc_capture (
     end
 
     // Capture temperature data when the XADC is ready
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             xadc_temp_data <= 16'd0;
             xadc_temp_en <= 1'b0;
