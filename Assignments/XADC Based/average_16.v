@@ -17,7 +17,7 @@ module average_16 (
 
     integer i;
 
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             sum <= 20'd0;
 
