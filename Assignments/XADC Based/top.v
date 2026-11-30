@@ -14,7 +14,14 @@ module top (
     wire locked;
     wire sys_rst_n;
 
-    assign sys_rst_n = rst_n & locked;
+    // Synchronize the reset and PLL lock status
+    (* ASYNC_REG = "TRUE" *) reg [1:0] reset_sync = 2'b00;
+    
+    always @(posedge clk_25m) begin
+        reset_sync <= {reset_sync[0], rst_n & locked};
+    end
+    
+    assign sys_rst_n = reset_sync[1];
 
     // XADC DRP signals
     wire [15:0] di_in;
@@ -78,7 +85,7 @@ module top (
     // Temperature conversion lookup table
     blk_mem_gen_0 rom_inst (
         .clka(clk_25m),
-        .ena(sys_rst_n),
+        .ena(1'b1),
         .addra(average_xadc_temp_data),
         .douta(display_num)
     );
@@ -86,7 +93,7 @@ module top (
     // Seven-segment display controller
     seven_segment display_inst (
         .clk(clk_25m),
-        .rst_n(sys_rst_n),
+        .rst_n(sys_rst_n & rst_n),
         .display_num(display_num),
         .seg(seg),
         .digit_sel(digit_sel)
