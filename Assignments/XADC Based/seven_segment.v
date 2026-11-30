@@ -14,7 +14,7 @@ module seven_segment (
     reg [3:0] digit;
 
     // Alternate between digits every 1 ms
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             refresh_cnt <= 15'd0;
             digit_sel <= 1'b0;
